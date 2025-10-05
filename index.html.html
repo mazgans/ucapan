@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Kartu Ulang Tahun (Slide)</title>
+  <style>
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;font-family: "Comic Sans MS", Arial, sans-serif;background:#000;overflow:hidden}
+
+    .container{position:relative;width:100%;height:100vh;}
+
+    .slideshow {
+      position: relative;
+      width: 100%;
+      height: 100vh;
+    }
+
+    .slide {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      text-align: center;
+      color: white;
+      opacity: 0;
+      transform: scale(1.05);
+      transition: opacity 1.5s ease, transform 1.5s ease;
+    }
+    .slide.active { opacity: 1; transform: scale(1); z-index: 2; }
+    .slide.exit { opacity: 0; transform: scale(0.95); z-index: 1; }
+
+    /* blur cover */
+    .slide::before{
+      content:"";
+      position:absolute; inset:0;
+      background-image: var(--bg);
+      background-size: cover;
+      background-position: center;
+      filter: blur(18px) brightness(0.55);
+      transform: scale(1.03);
+      z-index:0;
+    }
+
+    .photo {
+      position: absolute;
+      left: 50%; top: 50%;
+      transform: translate(-50%, -45%);
+      z-index:1;
+      max-width:68%; max-height:62%;
+      object-fit:contain;
+      border-radius:12px;
+      box-shadow:0 18px 40px rgba(0,0,0,0.6);
+    }
+
+    .slide.noblur::before { display: none; }
+    .slide.noblur .photo {
+      position: absolute; inset:0;
+      transform:none;
+      max-width:100%; max-height:100%;
+      width:100%; height:100%;
+      border-radius:0; box-shadow:none;
+      object-fit:cover;
+    }
+
+    .overlay{ position:absolute; inset:0; z-index:2; pointer-events:none; }
+    .title{
+      position:absolute; top:6%; left:50%; transform:translateX(-50%);
+      color:#fff; text-align:center; width:90%;
+      font-size: clamp(22px, 5vw, 44px); font-weight:700;
+      text-shadow: 2px 6px 18px rgba(0,0,0,0.6);
+      pointer-events:auto;
+    }
+    .message{
+      position:absolute; top:20%; left:50%; transform:translateX(-50%);
+      width:84%; color:#fff; text-align:center;
+      line-height:1.45; font-size: clamp(14px, 2.4vw, 20px);
+      text-shadow: 1px 3px 10px rgba(0,0,0,0.6);
+      pointer-events:auto;
+    }
+    .sticker {
+      position:absolute; top:60%; left:36%; transform:translateX(-50%);
+      width: clamp(100px, 18vw, 180px);
+      pointer-events:auto; z-index:3;
+    }
+    .controls{
+      position:absolute; bottom:80px; left:50%; transform:translateX(-50%);
+      display:flex; gap:18px; pointer-events:auto; z-index:4;
+    }
+    .btn {
+      background:#ff4f8b; color:white; border:none;
+      padding:12px 28px; border-radius:28px;
+      font-size:16px; cursor:pointer;
+      box-shadow:0 8px 20px rgba(0,0,0,0.35);
+    }
+    .btn:hover{transform:translateY(-2px);}
+    .music {
+      position:absolute; bottom:18px; left:50%; transform:translateX(-50%);
+      z-index:4; pointer-events:auto;
+    }
+    .music .btn { background:#2aa1b8; }
+
+    /* --- OPENING SLIDE (AMPL0P) --- */
+    #slide-amplop {
+      position: absolute; inset: 0;
+      background: url('lotus1.jpg') center/cover no-repeat;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      color: white; text-align: center; z-index: 10;
+    }
+    #slide-amplop h2 {
+      font-size: 2em;
+      margin-bottom: 20px;
+      text-shadow: 2px 2px 10px rgba(0,0,0,0.6);
+    }
+    .envelope {
+      width: 160px; height: 120px;
+      background: #ff4f8b;
+      position: relative;
+      cursor: pointer;
+      border-radius: 8px;
+      animation: bounce 1.5s infinite;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+    }
+    .envelope:before, .envelope:after {
+      content: "";
+      position: absolute; width: 0; height: 0; border-style: solid;
+    }
+    .envelope:before {
+      top: 0; left: 0; border-width: 60px 80px 0 80px;
+      border-color: #ff7fa8 transparent transparent transparent;
+    }
+    .envelope:after {
+      bottom: 0; left: 0; border-width: 0 80px 60px 80px;
+      border-color: transparent transparent #ff3366 transparent;
+    }
+    @keyframes bounce {
+      0%,100% { transform: translateY(0); }
+      50% { transform: translateY(-12px); }
+    }
+
+    @media (max-width:420px){
+      .photo{max-width:86%; max-height:56%}
+      .sticker{width:120px}
+      .controls{gap:10px}
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+
+  <!-- OPENING SLIDE (Amplop) -->
+  <div id="slide-amplop">
+    <h2>Hai, ada pesan untukmu nih 💌</h2>
+    <div class="envelope" onclick="startSlides()"></div>
+  </div>
+
+  <!-- SLIDE 1 -->
+  <div class="slide" style="--bg: url('bg1.jpg')">
+    <img src="bg1.jpg" class="photo" alt="Foto 1">
+    <div class="overlay">
+      <div class="title">🎂 Selamat Ulang Tahun Tsalisa Zabar 💖</div>
+      <div class="message">Semoga hari ini aku adalah orang pertama yang ucapin itu,tapi yang terpenting aku masih nemuin ulang tahun kali ini sama kamu.
+        terimakasih sudah menjadi bagian indah dalam hidupku
+      </div>
+      <img src="gift1.gif" class="sticker" alt="sticker panda">
+      <div class="controls">
+        <button class="btn" onclick="nextSlide()">Klik Selanjutnya ➡</button>
+      </div>
+      <div class="music">
+        <button class="btn" onclick="toggleMusic(this)">▶ Play Musik</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 2 -->
+  <div class="slide" style="--bg: url('bg2.jpg')">
+    <img src="bg2.jpg" class="photo" alt="Foto 2">
+    <div class="overlay">
+      <div class="title">🌸 Harapan Indah 🌸</div>
+      <div class="message">Semoga di umur kamu yang sekarang semesta lebih berpihak,semoga mendapatkan semua hal yang selama ini di perjuangkan
+        dan semoga langkahmu selalu dimudahkan dan bahumu selalu dikuatkan yaa sayangg....
+      AMINNNN.....</div>
+      <img src="gift2.gif" class="sticker" alt="sticker 2">
+      <div class="controls">
+        <button class="btn" onclick="nextSlide()">Klik Selanjutnya ➡</button>
+      </div>
+      <div class="music">
+        <button class="btn" onclick="toggleMusic(this)">▶ Play Musik</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 3 -->
+  <div class="slide" style="--bg: url('bg3.jpg')">
+    <img src="bg3.jpg" class="photo" alt="Foto 3">
+    <div class="overlay">
+      <div class="title">💫 Semangat Baru 💫</div>
+      <div class="message">Hari ini adalah lembaran baru kegagalan lalu biarlah menjadi pembelajaran untuk menjadikanmu sebagai sosok perempuan yang lebih kuat.
+        Setiap langkah kecilmu adalah bagian dari mimpi besar,setiap perjuanganmu hari ini adalah bekal untuk kebahagiaan esok. Jangan takut gagal yaaa karena gagal
+        hanyalah tanda bahwa kamu sedang berjuang. Dan janganlah takut jalan sendiri karena aku selalu ada meski tak selalu ada disisimu.
+        jangan pernah sungkan untuk cerita apapun padaku ya sayangg,nangispun aku nggak keberatan kok,kalo capek ceritaa yaaaa
+      </div>
+      <img src="gift3.gif" class="sticker" alt="sticker 3">
+      <div class="controls">
+        <button class="btn" onclick="nextSlide()">Klik Selanjutnya ➡</button>
+      </div>
+      <div class="music">
+        <button class="btn" onclick="toggleMusic(this)">▶ Play Musik</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 4 -->
+  <div class="slide" style="--bg: url('bg4.jpg')">
+    <img src="bg4.jpg" class="photo" alt="Foto 4">
+    <div class="overlay">
+      <div class="title">🌈 Bersyukur 🌈</div>
+      <div class="message">Aku bersyukur bisa mengenalmu. Aku ucapin banyak-banyak terimakasih selama ini.terimakasih udah jalan sejauh ini,terimakasih udah nerima kurang lebihnya Aku
+        terimakasih atas sabarmu,terimakasih buat semua yang kamu kasih ke aku,yang aku nggak bisa bales satu persatu,makasih atas effornya.
+        apapun itu,dalam bentuk apapun itu,aku sangat berterimakasih ✨
+      
+      Aku minta maaf,aku bukan cowo yang selalu bisa ngertiin kamu,nggak paham sama pikiran kamu,maaf atas perilakuku yang pernah nyakitin kamu
+    maaf selalu ngerepotin kamu, IM SO LUCKY HAVE YOU, jangan pernah bosen sama aku ya sayangg,tetep sama aku yaaa.maaf juga belum bisa
+   memenuhi permintaan kamu buat ketemu.aku tau hubungan kita tidak selalu mudah.Ada rindu yang tak kunjung terobati,dan kadang kesibukanku yang 
+membuatmu merasa sendiri.Terimakasih sudah memilih untuk tetap ada,terimakasih sudah menjadi perempuan kuat yang selalu bisa menenangkan hatiku bahkan dari kejauhan </div>
+
+      <img src="gift4.gif" class="sticker" alt="sticker 4">
+      <div class="controls">
+        <button class="btn" onclick="nextSlide()">Klik Selanjutnya ➡</button>
+      </div>
+      <div class="music">
+        <button class="btn" onclick="toggleMusic(this)">▶ Play Musik</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 5 -->
+  <div class="slide" style="--bg: url('bg5.jpg')">
+    <img src="bg5.jpg" class="photo" alt="Foto 5">
+    <div class="overlay">
+      <div class="title">🎉 Happy Birthday 🎉</div>
+      <div class="message">Selamat ulang tahun! Semoga semua impianmu terwujud 🎁
+        oh iya jangan lupa makan yang banyak yaa,untuk kadonya maaf telat yaaa,kirain kamu planningnya akhir bulan ternyata dimajuin yaa,
+        yaudah nggak papa,semoga kamu suka ya dengan kadonya,dan semoga bermanfaat buat kamu sayaangkuhhh💖
+      semoga kita bisa grow up together ya,tercapai karir kita,membahagiakan orang tua kita masing-masing dan setelah itu 
+    menggapai tujuan untuk kita bersama.✨</div>
+      <img src="gift5.gif" class="sticker" alt="sticker 5">
+      <div class="controls">
+        <a href="https://wa.me/6282136272114?text=Hai%20selamat%20ulang%20tahun%20💖" target="_blank">
+          <button class="btn">📩 Kirim Pesan</button>
+        </a>
+      </div>
+      <div class="music">
+        <button class="btn" onclick="toggleMusic(this)">▶ Play Musik</button>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- AUDIO -->
+<audio id="bgMusic" loop>
+  <source src="kasihputih.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+  // mulai dari -1 artinya opening slide
+  let current = -1;
+  const slides = document.querySelectorAll('.slide');
+
+  function showSlide(i){
+    slides.forEach((s, idx) => {
+      s.classList.toggle('active', idx === i);
+    });
+  }
+
+  function startSlides(){
+    document.getElementById("slide-amplop").style.display = "none"; 
+    current = 0;
+    showSlide(current);
+
+    // otomatis mainkan musik saat amplop diklik
+    const audio = document.getElementById('bgMusic');
+    audio.play().catch(()=>{});
+  }
+
+  function nextSlide(){
+    current = (current + 1) % slides.length;
+    showSlide(current);
+  }
+
+  // Musik toggle
+  const audio = document.getElementById('bgMusic');
+  function toggleMusic(btn){
+    if(audio.paused){
+      audio.play().catch(()=>{});
+      btn.textContent = '⏸ Pause Musik';
+    } else {
+      audio.pause();
+      btn.textContent = '▶ Play Musik';
+    }
+  }
+</script>
+</script>
+</body>
+</html>
